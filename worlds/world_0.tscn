@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://r5i16hgcifpy" path="res://worlds/world_0.gd" id="1_6fjtb"]
 [ext_resource type="Material" uid="uid://1886fk3kxkel" path="res://worlds/world_0.material" id="1_jxbed"]
 [ext_resource type="Material" uid="uid://canwx4rncrchn" path="res://worlds/world_0_1.material" id="2_5e6hi"]
+[ext_resource type="Script" uid="uid://b8vwimjtuco71" path="res://worlds/terrain_test.gd" id="4_jlu3f"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_5e6hi"]
 rayleigh_color = Color(0.30359998, 0.4679732, 0.92, 1)
@@ -26,6 +27,9 @@ transparency = 1
 blend_mode = 1
 cull_mode = 2
 albedo_color = Color(0.63899994, 0.71, 0.53249997, 0.40784314)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jlu3f"]
+frequency = 0.1296
 
 [node name="World0" type="Node3D" unique_id=1585072494 groups=["worldnode"]]
 script = ExtResource("1_6fjtb")
@@ -1080,3 +1084,11 @@ gizmo_extents = 4.19
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1853002044]
 transform = Transform3D(0.3936078, 0.51803744, -0.7594144, 0, 0.8260983, 0.5635261, 0.9192785, -0.22180827, 0.32515872, -3.1257944, 1.9588249, 79.7892)
 current = true
+
+[node name="TerrainTest" type="MeshInstance3D" parent="." unique_id=1316256232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.33589, -1.216546, 86.25064)
+script = ExtResource("4_jlu3f")
+size = 230
+cell = 0.06
+height_scale = 0.4
+noise = SubResource("FastNoiseLite_jlu3f")

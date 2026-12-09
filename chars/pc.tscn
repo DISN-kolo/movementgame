@@ -229,6 +229,7 @@ _data = {
 
 [node name="PC" type="CharacterBody3D" unique_id=2075278280]
 collision_layer = 0
+floor_max_angle = 1.1117747
 script = ExtResource("1_aovtj")
 is_debugging = true
 
