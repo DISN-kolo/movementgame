@@ -884,10 +884,10 @@ size = Vector3(6.3080287, 4.689, 0.47348785)
 material = ExtResource("2_5e6hi")
 
 [node name="CSGBox3D112" type="CSGBox3D" parent="JumpLedges" unique_id=132965165]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8053827, -1.3629339, 88.57174)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.768222, -1.3629339, 88.57174)
 use_collision = true
 collision_mask = 0
-size = Vector3(19.022667, 1.2684503, 0.94389725)
+size = Vector3(22.948345, 1.2684503, 0.94389725)
 material = ExtResource("2_5e6hi")
 
 [node name="CSGBox3D113" type="CSGBox3D" parent="JumpLedges" unique_id=2095199305]
@@ -923,6 +923,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.228842, -1.245588, 88.6952
 use_collision = true
 collision_mask = 0
 size = Vector3(0.19173715, 2.2045376, 0.22711802)
+material = ExtResource("2_5e6hi")
+
+[node name="CSGBox3D127" type="CSGBox3D" parent="JumpLedges" unique_id=1591887746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.903524, 1.2064515, 88.69526)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.19173715, 5.743382, 0.22711802)
 material = ExtResource("2_5e6hi")
 
 [node name="CSGBox3D118" type="CSGBox3D" parent="JumpLedges" unique_id=1779525351]
