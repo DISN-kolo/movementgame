@@ -59,6 +59,7 @@ func _ready() -> void:
 			casts_references[Vector2i(x, z)] = scff_i;
 
 func _physics_process(delta: float) -> void:
+	rotation.y = pc_ref.head_pc.rotation.y;
 	ledge_row_z = -1;
 	for z in range(0, z_len + 1):
 		var light_up_row: bool = false;
