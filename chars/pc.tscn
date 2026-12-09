@@ -295,7 +295,6 @@ script = ExtResource("6_3k606")
 
 [node name="CameraPC" type="Camera3D" parent="HeadPC" unique_id=1907710476]
 unique_name_in_owner = true
-current = true
 
 [node name="CharacterAudio" type="Node3D" parent="HeadPC" unique_id=2127392736]
 unique_name_in_owner = true

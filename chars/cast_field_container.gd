@@ -4,7 +4,7 @@ class_name CastFieldContainer;
 var x_rad: int = 4;
 var z_len: int = 20;
 var spacer: float = 0.198/1.6;
-var central_pos: Vector3 = Vector3(0.0, 2.06, -0.532);
+var central_pos: Vector3 = Vector3(0.0, 1.0, -0.532);
 
 var ledge_row_z: int = -1;
 var x_gap: int = 6;
@@ -13,11 +13,12 @@ const SINGLE_CAST_FOR_FIELD = preload("uid://cimq22qri4u6f");
 var scff_i: SingleCastForField = null;
 
 var casts_references: Dictionary[Vector2i, SingleCastForField];
-var tgt_pos = Vector3(0, -3.055, 0);
+var tgt_pos = Vector3(0, -1.995, 0);
 
 var pc_ref: Player = null;
 
 var row_meanies: Array[float] = [];
+var row_marked: Array[bool] = [];
 
 ## Result of a single in_group_checker() pass
 class InGroupRes:
@@ -44,6 +45,7 @@ var group_res: InGroupRes = InGroupRes.new();
 
 func _ready() -> void:
 	row_meanies.resize(z_len + 1);
+	row_marked.resize(z_len + 1);
 	for x in range(-x_rad, x_rad + 1):
 		for z in range(0, z_len + 1):
 			scff_i = SINGLE_CAST_FOR_FIELD.instantiate();
@@ -72,6 +74,7 @@ func _physics_process(delta: float) -> void:
 				light_up_row = true;
 				row_meanies[z] = res.meanie;
 				break;
+		row_marked[z] = light_up_row;
 		if (light_up_row == true):
 			mark_row(z);
 		else:
@@ -100,6 +103,9 @@ func in_group_checker(
 		var current_cast: SingleCastForField = casts_references[
 			Vector2i(x, z)
 		];
+		if (current_cast.is_inside()):
+			res.has_outlier = true;
+			return res;
 		if (current_cast.is_colliding() == false):
 			if (res.forgave_one == false):
 				res.forgave_one = true;

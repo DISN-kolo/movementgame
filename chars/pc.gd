@@ -88,6 +88,10 @@ func _ready() -> void:
 	run_machine.init(self);
 	crouch_machine.init(self);
 	%CastFieldContainer.pc_ref = self;
+	if (is_debugging):
+		var cast_grid: CastGridDisplay = CastGridDisplay.new();
+		$MainControl.add_child(cast_grid);
+		cast_grid.setup(%CastFieldContainer);
 
 func _unhandled_input(event) -> void:
 	if event is InputEventMouseMotion:
