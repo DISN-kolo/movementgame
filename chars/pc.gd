@@ -22,7 +22,6 @@ class_name Player;
 @onready var head_casts: HeadCasts = %HeadCasts;
 @onready var climb_casts: ClimbCastsNode = %ClimbCasts;
 @onready var hand_casts: HandCasts = %HandCasts;
-@onready var low_vault_casts: LowVaultCastsNode = %LowVaultCasts;
 
 @onready var character_audio: Node3D = %CharacterAudio;
 
@@ -38,6 +37,9 @@ var crouched_capsule_offset : float;
 @export var is_debugging : bool = false;
 
 var state_machine_awaiting: bool = false;
+
+# read it from the cast field container to know relative heights of cast hits
+var feet_y: float = 0.0;
 
 func calc_head_z_vector() -> Vector3:
 	var res: Vector3 = Vector3(0, 0, 1).rotated(
@@ -82,10 +84,10 @@ func _ready() -> void:
 	head_casts.pc = self;
 	climb_casts.pc = self;
 	climb_casts.collision_shape_3d = collision_shape_3d;
-	low_vault_casts.pc = self;
 	state_machine.init(self);
 	run_machine.init(self);
 	crouch_machine.init(self);
+	%CastFieldContainer.pc_ref = self;
 
 func _unhandled_input(event) -> void:
 	if event is InputEventMouseMotion:
@@ -102,41 +104,34 @@ func _physics_process(delta: float) -> void:
 		state_machine_awaiting = false;
 	run_machine.process_physics(delta);
 	crouch_machine.process_physics(delta);
+	feet_y = self.global_position.y - default_capsule_height/2.0;
 
 	var horizontal_speed_len: float = Vector2(velocity.x, velocity.z).length();
 
 	head_pc.process_physics_tick(delta, horizontal_speed_len);
 
 	if is_debugging:
-		label_misc.text = "camera_pc.fov: %5f" % camera_pc.fov;
-		label_misc.text += "
+		#label_misc.text = "camera_pc.fov: %5f" % camera_pc.fov;
+		label_misc.text = "
 	pos: %8.2f, %8.2f, %8.2f
+	feet_y: %8.2f
 	tcp: %8.2f, %8.2f, %8.2f
 	vel: %8.2f, %8.2f, %8.2f
 	spd: %8.2f
 	speed_modifier        = %8.2f
 	crouch_speed_modifier = %8.2f
 	is_walking_bc_input   = %s
-	low vault result: %8.2f, %8.2f, %8.2f
-	first condition returns: %s
-	second condition returns: %s
-	safe landing pos: %8.2f, %8.2f, %8.2f
+	ledge_row_z           = %2d
 " % [
 			position.x, position.y, position.z,
+			feet_y,
 			climb_casts.top_col_pos.x, climb_casts.top_col_pos.y, climb_casts.top_col_pos.z,
 			velocity.x, velocity.y, velocity.z,
 			Vector2(velocity.x, velocity.z).length(),
 			controllers.speed_modifier,
 			controllers.crouch_speed_modifier,
 			str(controllers.is_walking_bc_input),
-			low_vault_casts.top_col_pos.x,
-			low_vault_casts.top_col_pos.y,
-			low_vault_casts.top_col_pos.z,
-			low_vault_casts.FirstPartCondition.keys()[low_vault_casts.saved_fp_condition],
-			low_vault_casts.SecondPartCondition.keys()[low_vault_casts.saved_sp_condition],
-			low_vault_casts.safe_landing_pos.x,
-			low_vault_casts.safe_landing_pos.y,
-			low_vault_casts.safe_landing_pos.z
+			%CastFieldContainer.ledge_row_z
 	];
 
 func _process(delta: float) -> void:
