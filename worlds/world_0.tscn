@@ -683,6 +683,48 @@ collision_mask = 0
 size = Vector3(2.0468125, 4.689, 1.1185608)
 material = ExtResource("2_5e6hi")
 
+[node name="CSGBox3D65" type="CSGBox3D" parent="JumpLedges" unique_id=208010751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.758358, -3.4817195, 73.32466)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.0468125, 4.4201837, 1.1185608)
+material = ExtResource("2_5e6hi")
+
+[node name="CSGBox3D66" type="CSGBox3D" parent="JumpLedges" unique_id=1394856299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.758358, -3.4644537, 71.92039)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.0468125, 4.4201837, 1.1185608)
+material = ExtResource("2_5e6hi")
+
+[node name="CSGBox3D67" type="CSGBox3D" parent="JumpLedges" unique_id=1830256131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.758358, -3.4241672, 70.55064)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.0468125, 4.4201837, 1.1185608)
+material = ExtResource("2_5e6hi")
+
+[node name="CSGBox3D68" type="CSGBox3D" parent="JumpLedges" unique_id=871154449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.758358, -3.349349, 69.23844)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.0468125, 4.4201837, 1.1185608)
+material = ExtResource("2_5e6hi")
+
+[node name="CSGBox3D125" type="CSGBox3D" parent="JumpLedges" unique_id=139712705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.758358, -3.234244, 67.955025)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.0468125, 4.4201837, 1.1185608)
+material = ExtResource("2_5e6hi")
+
+[node name="CSGBox3D126" type="CSGBox3D" parent="JumpLedges" unique_id=130886971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.758358, -3.1018734, 66.619804)
+use_collision = true
+collision_mask = 0
+size = Vector3(2.0468125, 4.4201837, 1.1185608)
+material = ExtResource("2_5e6hi")
+
 [node name="CSGBox3D64" type="CSGBox3D" parent="JumpLedges" unique_id=530785308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.186042, -3.3473108, 65.377655)
 use_collision = true
