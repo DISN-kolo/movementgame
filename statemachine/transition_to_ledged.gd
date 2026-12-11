@@ -1,7 +1,7 @@
 class_name TransitionToLedged
 extends State
 
-@export var controllers: Node
+@export var controllers: Controllers
 
 @export var ledged_state: Node
 

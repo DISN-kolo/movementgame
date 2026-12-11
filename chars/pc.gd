@@ -10,7 +10,7 @@ class_name Player;
 @onready var label_c_state: Label = $MainControl/LabelCState;
 @onready var label_misc: Label = $MainControl/LabelMisc;
 
-@onready var controllers: Node = %Controllers;
+@onready var controllers: Controllers = %Controllers;
 
 @onready var state_machine: StateMachine = $Controllers/StateMachine;
 @onready var run_machine: StateMachine = $Controllers/RunMachine;

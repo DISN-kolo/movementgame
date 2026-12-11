@@ -1,7 +1,7 @@
 class_name Run
 extends State
 
-@export var controllers: Node
+@export var controllers: Controllers
 
 @export var non_run: State
 

@@ -1,7 +1,7 @@
 class_name Fall
 extends State
 
-@export var controllers: Node
+@export var controllers: Controllers
 
 @export var jump_state: State
 @export var walk_state: State

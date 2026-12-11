@@ -1,7 +1,7 @@
 class_name AnimatedClimb
 extends State
 
-@export var controllers: Node
+@export var controllers: Controllers
 
 @export var idle_state: Node
 

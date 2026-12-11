@@ -1,7 +1,7 @@
 class_name Ledged
 extends State
 
-@export var controllers: Node
+@export var controllers: Controllers
 
 @export var fall_state: State = null;
 @export var jump_state: State = null;

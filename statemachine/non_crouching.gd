@@ -1,7 +1,7 @@
 class_name NonCrouching
 extends State
 
-@export var controllers: Node
+@export var controllers: Controllers
 
 @export var crouching: State
 
