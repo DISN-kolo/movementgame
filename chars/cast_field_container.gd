@@ -17,6 +17,13 @@ var tgt_pos = Vector3(0, -1.995, 0);
 
 var pc_ref: Player = null;
 
+# TODO make these actually depend on the bottom of the top raycasts for vaults
+
+## Fraction of the player's height above which a cast hit counts
+##as "too tall" (== "start inside wall" also)
+var too_tall_height_frac: float = 0.5;
+var too_tall_y: float = INF;
+
 var row_meanies: Array[float] = [];
 var row_marked: Array[bool] = [];
 
@@ -55,11 +62,16 @@ func _ready() -> void:
 				- z * spacer
 			);
 			scff_i.target_position = tgt_pos;
+			scff_i.field_ref = self;
 			add_child(scff_i);
 			casts_references[Vector2i(x, z)] = scff_i;
 
 func _physics_process(delta: float) -> void:
 	rotation.y = pc_ref.head_pc.rotation.y;
+	too_tall_y = (
+		pc_ref.feet_y +
+		pc_ref.default_capsule_height * too_tall_height_frac
+	);
 	ledge_row_z = -1;
 	for z in range(0, z_len + 1):
 		var light_up_row: bool = false;
@@ -104,7 +116,7 @@ func in_group_checker(
 		var current_cast: SingleCastForField = casts_references[
 			Vector2i(x, z)
 		];
-		if (current_cast.is_inside()):
+		if (current_cast.is_inside_or_too_tall()):
 			res.has_outlier = true;
 			return res;
 		if (current_cast.is_colliding() == false):
